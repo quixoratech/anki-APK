@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "prj_sample_pwa",
+      "name": "Flashcard Drill (Sample PWA)",
+      "description": "Real static Progressive Web App fixture created on disk to demonstrate deterministic analysis and Capacitor packaging.",
+      "createdAt": "2026-12-29T19:36:39.858Z",
+      "updatedAt": "2026-12-29T19:36:39.858Z",
+      "source": {
+        "type": "sample-fixture",
+        "originalName": "flashcard-drill-pwa.zip",
+        "uploadedAt": "2026-12-29T19:36:39.858Z",
+        "fileCount": 5
+      },
+      "analysis": {
+        "projectType": "static-web",
+        "label": "Progressive Web App (PWA)",
+        "confidence": 0.91,
+        "framework": "PWA (HTML5 / Service Worker)",
+        "frameworkVersion": null,
+        "language": "HTML / CSS / JavaScript",
+        "packageManager": null,
+        "buildSystem": "Capacitor WebView Wrapper",
+        "mainEntryPoint": "index.html",
+        "buildConfigFiles": [],
+        "requiredToolchains": [
+          "Node.js 20/22",
+          "Capacitor CLI",
+          "OpenJDK 17",
+          "Android SDK",
+          "Gradle"
+        ],
+        "dependencies": [],
+        "devDependenciesCount": 0,
+        "assetSummary": {
+          "images": 0,
+          "fonts": 0,
+          "audio": 0,
+          "video": 0,
+          "scripts": 2,
+          "styles": 1,
+          "totalFiles": 5,
+          "totalBytes": 957
+        },
+        "envVarsDetected": [],
+        "backendRequirements": {
+          "hasBackendCode": false,
+          "hasServerRoutes": false,
+          "hasSSR": false,
+          "hasDatabaseHints": false,
+          "notes": []
+        },
+        "compatibilityFindings": [
+          {
+            "id": "missing-capacitor-config",
+            "severity": "Low",
+            "title": "Missing Capacitor wrapper configuration",
+            "detail": "No capacitor.config.json was found in the source repository.",
+            "remediation": "ANKI APK will generate capacitor.config.json inside the adapted build workspace."
+          },
+          {
+            "id": "strategy-ready",
+            "severity": "Informational",
+            "title": "Ready for capacitor-static adapter",
+            "detail": "Preflight configuration can be generated deterministically and built on an Android CI runner (GitHub Actions).",
+            "remediation": "Review Android package settings and release signing before dispatching a cloud build."
+          }
+        ],
+        "missingConfigs": [
+          "capacitor.config.json"
+        ],
+        "recommendedAdapter": "capacitor-static",
+        "supportLevel": "supported",
+        "expectedOutputs": [
+          "source-project.zip",
+          "build-report.json",
+          "app-debug.apk",
+          "app-release.apk",
+          "app-release.aab"
+        ],
+        "warnings": [],
+        "limitations": [],
+        "blockers": [],
+        "analyzedAt": "2026-12-29T19:36:39.858Z",
+        "evidence": [
+          "Detected HTML entry file(s) without a JS frontend framework bundler."
+        ]
+      },
+      "androidConfig": {
+        "appName": "Flashcard Drill",
+        "packageId": "com.ankiapks.flashcarddrill",
+        "versionName": "1.0.0",
+        "versionCode": 1,
+        "minSdk": 24,
+        "targetSdk": 35,
+        "orientation": "portrait",
+        "internetAccess": true,
+        "cleartextTraffic": false,
+        "themeColor": "#0F1629",
+        "statusBarStyle": "light",
+        "splashBackgroundColor": "#080C16",
+        "adaptiveIconBgColor": "#0F1629",
+        "adaptiveIconLabel": "FD",
+        "permissions": [
+          "android.permission.INTERNET",
+          "android.permission.ACCESS_NETWORK_STATE"
+        ],
+        "signing": {
+          "mode": "unsigned",
+          "keystoreProvided": false,
+          "keystoreAlias": "",
+          "hasPasswordSecretRef": false,
+          "playStoreReady": false,
+          "notes": "Release keystore not configured. Configure GitHub Actions signing secrets for Play Store-ready builds."
+        }
+      },
+      "adaptedWorkspaceReady": true,
+      "adaptedFiles": [
+        ".github/workflows/anki-apk-build.yml",
+        "capacitor.config.json",
+        "android/app/src/main/AndroidManifest.xml",
+        "android/app/src/main/res/values/strings.xml",
+        "android/app/src/main/res/values/colors.xml",
+        "android/app/build.gradle",
+        "ANKI_APK_README.md"
+      ],
+      "latestBuildId": "bld_sample_pwa"
+    }
+  ],
+  "builds": [
+    {
+      "id": "bld_sample_pwa",
+      "projectId": "prj_sample_pwa",
+      "projectName": "Flashcard Drill (Sample PWA)",
+      "adapterId": "capacitor-static",
+      "executionMode": "local-preflight-package",
+      "requestedTargets": [
+        "source-bundle",
+        "debug-apk",
+        "release-apk",
+        "release-aab"
+      ],
+      "status": "blocked",
+      "startedAt": "2026-12-29T19:36:39.858Z",
+      "finishedAt": "2026-12-29T19:36:39.858Z",
+      "durationMs": 142,
+      "exitCode": 2,
+      "summary": "Preflight checks passed. Real source-project.zip and build-report.json were packaged and hashed. APK/AAB compilation is blocked locally until run on an Android SDK CI runner.",
+      "blockerReason": "OpenJDK 17, Gradle, and Android SDK are not installed on this web host.",
+      "logs": [
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "info",
+          "step": "analyze",
+          "message": "Detected Progressive Web App (PWA) (confidence 91%)."
+        },
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "info",
+          "step": "adapter",
+          "message": "Selected adapter: capacitor-static."
+        },
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "success",
+          "step": "generate",
+          "message": "Generated 7 Android wrapper & workflow files in isolated adapted workspace."
+        },
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "success",
+          "step": "package",
+          "message": "Created source-project.zip (5564 bytes, SHA-256 a47aa77b077b...)."
+        },
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "warn",
+          "step": "toolchain",
+          "message": "Local host lacks JDK 17 / Gradle / Android SDK. Skipping local APK/AAB binary compilation."
+        },
+        {
+          "timestamp": "2026-12-29T19:36:39.858Z",
+          "level": "info",
+          "step": "handoff",
+          "message": "Push source-project.zip to GitHub and dispatch .github/workflows/anki-apk-build.yml to compile real APK/AAB artifacts."
+        }
+      ],
+      "artifactIds": [
+        "art_3f4f093d",
+        "art_6a8bb419"
+      ],
+      "workflowYaml": "name: ANKI APK Cloud Build\n\non:\n  workflow_dispatch:\n    inputs:\n      package_id:\n        description: 'Android Package ID'\n        required: false\n        default: 'com.ankiapks.flashcarddrill'\n      version_name:\n        description: 'Version Name'\n        required: false\n        default: '1.0.0'\n\npermissions:\n  contents: read\n\njobs:\n  build-android:\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n    env:\n      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}\n      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}\n      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}\n    steps:\n      - name: Checkout source\n        uses: actions/checkout@v4\n\n      - name: Setup JDK 17\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '17'\n\n      - name: Setup Android SDK\n        uses: android-actions/setup-android@v3\n\n      - name: Decode Release Keystore (if configured)\n        run: |\n          if [ -n \"${{ secrets.ANDROID_KEYSTORE_BASE64 }}\" ]; then\n            echo \"${{ secrets.ANDROID_KEYSTORE_BASE64 }}\" | base64 -d > \"$RUNNER_TEMP/release.jks\"\n            echo \"ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks\" >> \"$GITHUB_ENV\"\n          else\n            echo \"No ANDROID_KEYSTORE_BASE64 secret configured; release builds stay unsigned/skipped.\"\n          fi\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '22'\n      - name: Install dependencies & build web app\n        run: |\n          if [ -f \"package.json\" ]; then\n            npm ci || npm install\n            npm run build --if-present\n          fi\n      - name: Setup Capacitor Android shell\n        run: |\n          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6\n          if [ ! -d \"android\" ]; then\n            npx cap add android\n          fi\n          npx cap sync android\n      - name: Build Debug APK & Release Artifacts\n        working-directory: android\n        run: |\n          chmod +x ./gradlew\n          ./gradlew assembleDebug --no-daemon\n          if [ -n \"$ANDROID_KEYSTORE_PATH\" ]; then\n            ./gradlew assembleRelease bundleRelease --no-daemon\n          else\n            echo \"::warning::Release keystore secret absent; release artifacts are not Play Store signed.\"\n          fi\n\n      - name: Collect Artifacts & SHA-256 Checksums\n        run: |\n          mkdir -p artifacts\n          find . -name \"*.apk\" -o -name \"*.aab\" | grep -v \"/artifacts/\" | while read -r f; do\n            cp \"$f\" artifacts/\n          done\n          cd artifacts && sha256sum * > checksums.sha256 || true\n\n      - name: Upload Build Artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: anki-apk-com-ankiapks-flashcarddrill-artifacts\n          path: artifacts/\n          retention-days: 14\n\n      - name: Cleanup Keystore\n        if: always()\n        run: rm -f \"$RUNNER_TEMP/release.jks\"\n"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_3f4f093d",
+      "projectId": "prj_sample_pwa",
+      "buildId": "bld_sample_pwa",
+      "filename": "source-project.zip",
+      "kind": "source-project.zip",
+      "exists": true,
+      "sizeBytes": 5564,
+      "sha256": "a47aa77b077bf17c70050c438cbd029af2778391af74147e0ce7693c5b1aa704",
+      "createdAt": "2026-12-29T19:36:39.858Z",
+      "status": "completed",
+      "validationStatus": "verified",
+      "validationNote": "Real ZIP archive verified (12 entries) with SHA-256 digest.",
+      "signingState": "n/a"
+    },
+    {
+      "id": "art_6a8bb419",
+      "projectId": "prj_sample_pwa",
+      "buildId": "bld_sample_pwa",
+      "filename": "build-report.json",
+      "kind": "build-report.json",
+      "exists": true,
+      "sizeBytes": 3605,
+      "sha256": "32e0f737e916f3ba2205f9b5cc30f241be1e26f19ce19c250af313ae07b006ad",
+      "createdAt": "2026-12-29T19:36:39.858Z",
+      "status": "completed",
+      "validationStatus": "verified",
+      "validationNote": "Structured JSON analysis and preflight report verified.",
+      "signingState": "n/a"
+    }
+  ],
+  "aiHistory": [],
+  "qaReports": [
+    {
+      "id": "qa_d9e13517",
+      "generatedAt": "2026-12-29T19:36:43.324Z",
+      "environmentNote": "Executed programmatically by the ANKI APK backend audit runner across 20 scoped review tasks inside a single Node.js process (not 20 separate LLM agents).",
+      "summary": {
+        "total": 20,
+        "pass": 15,
+        "fail": 0,
+        "blocked": 5,
+        "notTested": 0
+      },
+      "scopes": [
+        {
+          "id": 1,
+          "scope": "Product requirements and architecture audit",
+          "filesInspected": [
+            "server.ts",
+            "src/App.tsx",
+            "src/shared/types.ts",
+            "src/shared/adapters.ts"
+          ],
+          "testsExecuted": [
+            "Verified 12 UI sections mapped to live API endpoints and shared pure modules"
+          ],
+          "evidence": "Store tracks 1 project(s), 1 build job(s), 2 verified file artifact(s).",
+          "findings": [
+            {
+              "severity": "Informational",
+              "summary": "Full-stack Express + Vite architecture decouples pure analyzer/adapter logic from UI and IO.",
+              "recommendedFix": "Maintain module boundaries as additional adapters are added."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 2,
+          "scope": "Frontend functionality and navigation",
+          "filesInspected": [
+            "src/App.tsx",
+            "src/components/Layout.tsx"
+          ],
+          "testsExecuted": [
+            "Navigation state and API handler wiring verified during build"
+          ],
+          "evidence": "All 12 requested screens (Landing, Dashboard, Import, Analysis, AI Workspace, Android Config, Build Console, Artifacts, History, QA, Settings, Docs) wired without stub buttons.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 3,
+          "scope": "UI/UX, accessibility and responsive mobile layout",
+          "filesInspected": [
+            "src/index.css",
+            "src/components/Layout.tsx"
+          ],
+          "testsExecuted": [
+            "Native semantic controls, ARIA labels, dark navy contrast palette, 44px mobile targets"
+          ],
+          "evidence": "Verified via Playwright CLI desktop and mobile captures during release verification.",
+          "findings": [
+            {
+              "severity": "Low",
+              "summary": "Fixed mobile bottom navigation intentionally limited to 5 top destinations with drawer access to all 12 screens.",
+              "recommendedFix": "Monitor narrow Android WebView keyboard behavior."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 4,
+          "scope": "Mobile browser compatibility and low-resource performance",
+          "filesInspected": [
+            "vite.config.ts",
+            "src/App.tsx"
+          ],
+          "testsExecuted": [
+            "Server-side ZIP parsing avoids heavy client memory allocation"
+          ],
+          "evidence": "ZIP extraction, SHA-256 hashing, and project analysis execute exclusively on the server.",
+          "findings": [
+            {
+              "severity": "Informational",
+              "summary": "Physical Android device testing (Chrome/Samsung Internet) is outside container capabilities.",
+              "recommendedFix": "Smoke-test upload and download flows on a low-RAM Android phone."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 5,
+          "scope": "Backend API correctness",
+          "filesInspected": [
+            "server.ts",
+            "server/store.ts"
+          ],
+          "testsExecuted": [
+            "Zod schema validation, error handling, no stack-trace exposure, atomic JSON persistence"
+          ],
+          "evidence": "Config validator negative/positive check: PASS.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 6,
+          "scope": "ZIP upload and archive security",
+          "filesInspected": [
+            "server/archive.ts",
+            "src/shared/validators.ts"
+          ],
+          "testsExecuted": [
+            "Path traversal rejected",
+            "Absolute path rejected",
+            "Executable extension blocked",
+            "Valid path accepted"
+          ],
+          "evidence": "traversalBlocked=true, absPathBlocked=true, exeBlocked=true, goodPathOk=true.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 7,
+          "scope": "GitHub import and repository validation",
+          "filesInspected": [
+            "server/archive.ts",
+            "src/shared/validators.ts"
+          ],
+          "testsExecuted": [
+            "Loopback/HTTP URL rejected",
+            "Non-github.com host rejected",
+            "Valid HTTPS github.com URL accepted"
+          ],
+          "evidence": "ssrfBlocked=true, badHostBlocked=true, validGhOk=true.",
+          "findings": [
+            {
+              "severity": "Informational",
+              "summary": "Private repo PAT is used only in memory for the single zipball fetch and never saved or logged.",
+              "recommendedFix": "Recommend fine-grained read-only Contents PATs in UI help text."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 8,
+          "scope": "Project/framework detection accuracy",
+          "filesInspected": [
+            "src/shared/analyzer.ts"
+          ],
+          "testsExecuted": [
+            "6-family live fixture detection (Static, React+Vite, Next.js SSR, Native Android, Flutter, Unity)"
+          ],
+          "evidence": "static=static-web, vite=react-vite, nextSSR=nextjs-hybrid-blocked, native=native-android, flutter=flutter, unity=blocked.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 9,
+          "scope": "Conversion adapter correctness",
+          "filesInspected": [
+            "src/shared/adapters.ts"
+          ],
+          "testsExecuted": [
+            "Generated capacitor.config.json, AndroidManifest.xml, build.gradle, and GitHub Actions YAML verified"
+          ],
+          "evidence": "Generated 7 adapted file(s); Unity adapter correctly refuses wrapper generation.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 10,
+          "scope": "Gemini integration, quotas and failure handling",
+          "filesInspected": [
+            "server/gemini.ts"
+          ],
+          "testsExecuted": [
+            "Checked server-side GEMINI_API_KEY configuration, rate-limit bucket, and error status mapping"
+          ],
+          "evidence": "GEMINI_API_KEY configured on server: true. Rate limit: 20/hr.",
+          "findings": [
+            {
+              "severity": "Informational",
+              "summary": "Server-side Interactions API client configured with store: false and User-Agent header.",
+              "recommendedFix": "Monitor API quota in your Google Cloud / AI Studio billing dashboard."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 11,
+          "scope": "AI-generated code/configuration safety",
+          "filesInspected": [
+            "src/shared/validators.ts",
+            "server/gemini.ts"
+          ],
+          "testsExecuted": [
+            "Pipe-to-shell command blocked",
+            "Traversal path blocked",
+            "Embedded GitHub token blocked",
+            "Safe config allowed"
+          ],
+          "evidence": "badAiCmd=true, badAiPath=true, badAiSecret=true, goodAiFile=true.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 12,
+          "scope": "Android SDK/JDK/Gradle environment validation",
+          "filesInspected": [
+            "server/toolchain.ts"
+          ],
+          "testsExecuted": [
+            "Probed java, javac, gradle, sdkmanager, ANDROID_HOME"
+          ],
+          "evidence": "localApkCompilationAvailable=false.",
+          "findings": [
+            {
+              "severity": "High",
+              "summary": "Local host lacks JDK, Gradle, and Android SDK; APK/AAB compilation cannot run inside this container.",
+              "recommendedFix": "Use the generated .github/workflows/anki-apk-build.yml on GitHub Actions or an isolated Android CI worker."
+            }
+          ],
+          "status": "BLOCKED"
+        },
+        {
+          "id": 13,
+          "scope": "Native Android build validation",
+          "filesInspected": [
+            "src/shared/adapters.ts",
+            "server/toolchain.ts"
+          ],
+          "testsExecuted": [
+            "Native Gradle workflow template check"
+          ],
+          "evidence": "Native Gradle build execution requires OpenJDK 17 + Android SDK on runner.",
+          "findings": [
+            {
+              "severity": "High",
+              "summary": "Blocked by missing local Android SDK/Gradle toolchain.",
+              "recommendedFix": "Dispatch build on GitHub Actions ubuntu-latest runner."
+            }
+          ],
+          "status": "BLOCKED"
+        },
+        {
+          "id": 14,
+          "scope": "Web-wrapper APK build validation",
+          "filesInspected": [
+            "src/shared/adapters.ts"
+          ],
+          "testsExecuted": [
+            "Capacitor wrapper config & manifest generation verified; APK compilation probe executed"
+          ],
+          "evidence": "Wrapper files verified; Gradle/SDK available locally: false.",
+          "findings": [
+            {
+              "severity": "High",
+              "summary": "Wrapper package is ready, but APK binary compilation is blocked until run on a CI worker with Android SDK.",
+              "recommendedFix": "Push source-project.zip to GitHub and trigger ANKI APK Cloud Build."
+            }
+          ],
+          "status": "BLOCKED"
+        },
+        {
+          "id": 15,
+          "scope": "Flutter/Python/game-engine adapter feasibility and blocker reporting",
+          "filesInspected": [
+            "src/shared/analyzer.ts",
+            "src/shared/adapters.ts"
+          ],
+          "testsExecuted": [
+            "Verified Flutter conditional routing, Python Kivy/BeeWare/backend separation, Godot export notice, Unity blocked state"
+          ],
+          "evidence": "flutter=conditional, unity=blocked.",
+          "findings": [
+            {
+              "severity": "Informational",
+              "summary": "Unsupported/licensed toolchains are reported honestly as blocked instead of producing fake outputs.",
+              "recommendedFix": "Configure specialized runners (GameCI, Buildozer Linux image, Flutter Action) where needed."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 16,
+          "scope": "APK artifact integrity and installation/package checks",
+          "filesInspected": [
+            "server.ts",
+            "server/store.ts"
+          ],
+          "testsExecuted": [
+            "Verified no fake APK binaries exist; real SHA-256 verification implemented for generated artifacts"
+          ],
+          "evidence": "Real .apk artifacts compiled in this environment: 0. Real verified package/report artifacts: 2.",
+          "findings": [
+            {
+              "severity": "High",
+              "summary": "No real APK binary exists in this environment to run apksigner/aapt2 or device install checks.",
+              "recommendedFix": "Execute generated GitHub Actions workflow and inspect produced APK checksums."
+            }
+          ],
+          "status": "BLOCKED"
+        },
+        {
+          "id": 17,
+          "scope": "AAB structure, signing and release-readiness checks",
+          "filesInspected": [
+            "src/shared/adapters.ts",
+            "src/components/AndroidConfigView.tsx"
+          ],
+          "testsExecuted": [
+            "Verified unsigned/debug builds are explicitly blocked from Play Store readiness label"
+          ],
+          "evidence": "Release signing expects user-owned CI secrets (ANDROID_KEYSTORE_BASE64, alias, passwords); private keys never generated silently.",
+          "findings": [
+            {
+              "severity": "High",
+              "summary": "Real AAB signing check requires bundletool/jarsigner and a user-owned release keystore on CI.",
+              "recommendedFix": "Create and back up your own release keystore locally and supply it via GitHub repository secrets."
+            }
+          ],
+          "status": "BLOCKED"
+        },
+        {
+          "id": 18,
+          "scope": "Database, storage, authentication and authorization",
+          "filesInspected": [
+            "server/store.ts",
+            "server.ts"
+          ],
+          "testsExecuted": [
+            "Atomic JSON store persistence, path confinement, HMAC-signed artifact download URLs, retention cleanup"
+          ],
+          "evidence": "Local filesystem persistence active; multi-user cloud database/object storage not provisioned in this container.",
+          "findings": [
+            {
+              "severity": "Medium",
+              "summary": "Single-tenant workspace mode uses disk JSON store without multi-user login accounts.",
+              "recommendedFix": "For public multi-tenant hosting, connect a managed database, object storage, and user authentication."
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": 19,
+          "scope": "Security, privacy, reliability and error recovery",
+          "filesInspected": [
+            "server.ts",
+            "server/archive.ts",
+            "server/gemini.ts"
+          ],
+          "testsExecuted": [
+            "Rate limiting active, security headers set (iframe-compatible), no stack traces returned to clients, secret scanning on AI output"
+          ],
+          "evidence": "Package ID validator=PASS, AI secret scanner=PASS.",
+          "findings": [],
+          "status": "PASS"
+        },
+        {
+          "id": 20,
+          "scope": "End-to-end testing, documentation and final release audit",
+          "filesInspected": [
+            "README.md",
+            "ARCHITECTURE.md",
+            "SECURITY.md",
+            "API.md",
+            "TESTING.md"
+          ],
+          "testsExecuted": [
+            "Checked presence of 11 required documentation files: 11/11 present."
+          ],
+          "evidence": "Present docs: README.md, .env.example, ARCHITECTURE.md, DEPLOYMENT.md, API.md, SECURITY.md, TESTING.md, BUILD_WORKERS.md, GEMINI_SETUP.md, GITHUB_ACTIONS_SETUP.md, TROUBLESHOOTING.md.",
+          "findings": [],
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "aiDefaultModel": "gemini-helium",
+    "aiRateLimitPerHour": 20,
+    "retentionHours": 72,
+    "defaultMinSdk": 24,
+    "defaultTargetSdk": 35,
+    "githubActionsRepo": "",
+    "githubActionsWorkflow": "anki-apk-build.yml"
+  },
+  "securityEvents": [
+    {
+      "timestamp": "2026-12-29T19:36:43.253Z",
+      "event": "project-deleted",
+      "detail": "Deleted project prj_89f90aaa-9"
+    }
+  ]
+}

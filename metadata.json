@@ -1,0 +1,6 @@
+{
+  "name": "ANKI APK",
+  "description": "AI-assisted mobile-first platform for analyzing projects, generating Android conversion configurations, running preflight checks, and preparing cloud APK/AAB build workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
