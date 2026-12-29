@@ -74,7 +74,33 @@ export function SettingsView({ data, onRefresh }: SettingsViewProps) {
 
       {/* Preferences Form */}
       <form onSubmit={handleSave} className="rounded-xl bg-[#0F1629] border border-slate-800/80 p-5 space-y-5">
-        <h2 className="font-display text-base font-semibold text-slate-100">Pipeline & AI Defaults</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-base font-semibold text-slate-100">Pipeline & AI Defaults</h2>
+          <button
+            type="button"
+            onClick={() => {
+              setForm({
+                aiDefaultModel: 'gemini-helium',
+                aiRateLimitPerHour: 20,
+                retentionHours: 72,
+                defaultMinSdk: 24,
+                defaultTargetSdk: 35,
+                githubActionsRepo: form.githubActionsRepo,
+                githubActionsWorkflow: 'anki-apk-build.yml',
+              });
+              setSavedMsg('Recommended defaults filled in. Click Save Settings to apply.');
+            }}
+            className="h-9 px-3 rounded-lg border border-slate-700 hover:border-slate-500 text-xs font-medium text-slate-200 cursor-pointer"
+          >
+            Fill Recommended Defaults
+          </button>
+        </div>
+
+        <p className="text-xs text-slate-300 bg-[#080C16] border border-slate-800 rounded-lg p-3">
+          {data.toolchain.geminiConfigured
+            ? 'Gemini AI is already active automatically on the server (no API key box needed).'
+            : 'Gemini AI is not configured on this server yet; deterministic analysis still works without it.'}
+        </p>
 
         {error && <p role="alert" className="text-xs text-rose-300 bg-rose-950/40 border border-rose-500/35 rounded-lg p-3">{error}</p>}
         {savedMsg && (

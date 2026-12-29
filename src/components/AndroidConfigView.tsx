@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import type { ProjectDetailResponse } from '../api/client';
 import { api } from '../api/client';
 import type { AndroidConfig } from '../shared/types';
-import { AVAILABLE_ANDROID_PERMISSIONS, validateAndroidConfig } from '../shared/validators';
+import { AVAILABLE_ANDROID_PERMISSIONS, slugifyAppNameToPackageId, validateAndroidConfig } from '../shared/validators';
 import type { NavView } from './Layout';
 
 interface AndroidConfigViewProps {
@@ -39,6 +39,30 @@ export function AndroidConfigView({ detail, onSaved, onNavigate }: AndroidConfig
   }
 
   const liveValidation = validateAndroidConfig(form);
+
+  const handleAutoFill = () => {
+    const cleanName = detail.project.name.replace(/\(Sample.*?\)/i, '').trim().slice(0, 40) || 'My Android App';
+    setError(null);
+    setSavedNotice('Recommended Android defaults filled in. Review or click Save & Regenerate.');
+    setForm({
+      ...form,
+      appName: cleanName,
+      packageId: slugifyAppNameToPackageId(cleanName),
+      versionName: '1.0.0',
+      versionCode: 1,
+      minSdk: 24,
+      targetSdk: 35,
+      orientation: 'portrait',
+      internetAccess: true,
+      cleartextTraffic: false,
+      themeColor: '#0F1629',
+      statusBarStyle: 'light',
+      splashBackgroundColor: '#080C16',
+      adaptiveIconBgColor: '#1D4ED8',
+      adaptiveIconLabel: cleanName.slice(0, 2).toUpperCase(),
+      permissions: ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'],
+    });
+  };
 
   const togglePermission = (permId: string) => {
     setForm((prev) => {
@@ -76,17 +100,26 @@ export function AndroidConfigView({ detail, onSaved, onNavigate }: AndroidConfig
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-50 tracking-tight">Android Package Configuration</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Validates package ID, SDK bounds, permissions, and signing state before regenerating the adapted workspace.
+            Click Auto-Fill Defaults if you are unsure what to enter, then Save & Regenerate.
           </p>
         </div>
-        <button
-          type="submit"
-          disabled={busy || !liveValidation.valid}
-          className="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-medium text-white inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-        >
-          <Save className="w-4 h-4" />
-          {busy ? 'Saving…' : 'Save & Regenerate'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAutoFill}
+            className="h-10 px-3.5 rounded-lg border border-slate-700 hover:border-slate-500 text-xs font-medium text-slate-200 whitespace-nowrap cursor-pointer"
+          >
+            Auto-Fill Defaults
+          </button>
+          <button
+            type="submit"
+            disabled={busy || !liveValidation.valid}
+            className="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-xs font-medium text-white inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            <Save className="w-4 h-4" />
+            {busy ? 'Saving…' : 'Save & Regenerate'}
+          </button>
+        </div>
       </div>
 
       {error && (

@@ -86,7 +86,11 @@ export function AIWorkspaceView({ detail, toolchain, onRefreshProject, onNavigat
         </p>
       </div>
 
-      {!toolchain?.geminiConfigured && (
+      {toolchain?.geminiConfigured ? (
+        <div className="rounded-xl bg-emerald-950/30 border border-emerald-500/35 p-4 text-xs text-emerald-200 leading-relaxed">
+          Gemini AI is already active automatically on the server — you do not need to enter or create any API key. Just click Run AI Assistant below.
+        </div>
+      ) : (
         <div className="rounded-xl bg-amber-950/30 border border-amber-500/35 p-4 text-xs text-amber-200 leading-relaxed">
           GEMINI_API_KEY is not configured on the server. Deterministic analysis, adapter generation, and ZIP packaging remain fully operational. Configure the secret on your server environment to enable live AI suggestions.
         </div>

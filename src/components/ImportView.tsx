@@ -115,13 +115,112 @@ export function ImportView({ onImported }: ImportViewProps) {
     }
   };
 
+  const handleQuickTemplate = async (kind: 'pwa' | 'react-vite') => {
+    setError(null);
+    setNotice(null);
+    setBusy(true);
+    try {
+      const payload =
+        kind === 'pwa'
+          ? {
+              name: 'Daily Study PWA',
+              description: 'Ready-to-run Progressive Web App starter created with one click.',
+              files: [
+                {
+                  path: 'index.html',
+                  content: `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width,initial-scale=1" />\n  <title>Daily Study PWA</title>\n  <link rel="manifest" href="manifest.json" />\n</head>\n<body style="background:#080C16;color:#f8fafc;font-family:system-ui;padding:24px">\n  <h1>Daily Study PWA</h1>\n  <p>Ready for Capacitor Android wrapping.</p>\n</body>\n</html>`,
+                },
+                {
+                  path: 'manifest.json',
+                  content: JSON.stringify(
+                    {
+                      name: 'Daily Study PWA',
+                      short_name: 'Study',
+                      start_url: '.',
+                      display: 'standalone',
+                      background_color: '#080C16',
+                      theme_color: '#0F1629',
+                    },
+                    null,
+                    2,
+                  ),
+                },
+                { path: 'sw.js', content: 'self.addEventListener("install", () => self.skipWaiting());' },
+              ],
+            }
+          : {
+              name: 'Mobile Tracker Vite App',
+              description: 'Ready-to-run React + Vite starter created with one click.',
+              files: [
+                {
+                  path: 'package.json',
+                  content: JSON.stringify(
+                    {
+                      name: 'mobile-tracker-vite',
+                      private: true,
+                      scripts: { dev: 'vite', build: 'vite build' },
+                      dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
+                      devDependencies: { vite: '^6.0.0' },
+                    },
+                    null,
+                    2,
+                  ),
+                },
+                {
+                  path: 'index.html',
+                  content: `<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Mobile Tracker</title></head>\n<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>\n</html>`,
+                },
+                {
+                  path: 'src/main.jsx',
+                  content: `import { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<h1>Mobile Tracker Ready</h1>);`,
+                },
+              ],
+            };
+
+      const res = await api.uploadFiles(payload);
+      onImported(res.project);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to create starter project.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
         <h1 className="font-display text-2xl font-bold text-slate-50 tracking-tight">New Project</h1>
         <p className="text-sm text-slate-400 mt-1">
-          All uploads are scanned and extracted safely on the server. Heavy archive parsing never runs inside your phone browser.
+          Not sure what to fill in? Leave optional boxes blank or start with a one-click template below.
         </p>
+      </div>
+
+      {/* One-Click Auto-Fill Starters */}
+      <div className="rounded-xl bg-[#0F1629] border border-slate-800/80 p-5 space-y-3">
+        <div>
+          <h2 className="font-display text-sm font-semibold text-slate-100">Quick Start (no form filling required)</h2>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Automatically fills in project files, analyzes compatibility, and prepares Android wrapper configs.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleQuickTemplate('pwa')}
+            className="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
+          >
+            Create Sample PWA
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleQuickTemplate('react-vite')}
+            className="h-10 px-4 rounded-lg border border-slate-700 hover:border-slate-500 disabled:opacity-50 text-slate-200 text-xs font-medium cursor-pointer whitespace-nowrap"
+          >
+            Create Sample React + Vite
+          </button>
+        </div>
       </div>
 
       {/* Mode Selector */}

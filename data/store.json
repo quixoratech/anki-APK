@@ -225,7 +225,42 @@
       "signingState": "n/a"
     }
   ],
-  "aiHistory": [],
+  "aiHistory": [
+    {
+      "id": "ai_64372c8b",
+      "projectId": "prj_sample_pwa",
+      "task": "explain-project",
+      "model": "gemini-helium",
+      "status": "completed",
+      "createdAt": "2026-12-29T20:00:47.114Z",
+      "summary": "Flashcard Drill (Sample PWA) is a static-web HTML5 PWA with no backend requirements, server routes, SSR, or database dependencies. Its entry point is index.html, and it is fully supported for Android packaging via the capacitor-static adapter targeting SDK 35 (minSdk 24) with package ID com.ankiapks.flashcarddrill. The only missing configuration is capacitor.config.json.",
+      "recommendations": [
+        "Add a capacitor.config.json file at the project root pointing webDir to the directory containing index.html and matching appId com.ankiapks.flashcarddrill.",
+        "Verify that Service Worker paths and offline caching strategies use relative paths compatible with Capacitor's local WebView origin (https://localhost).",
+        "Initialize the Android platform project using Capacitor CLI and verify that android/app/src/main/AndroidManifest.xml includes android.permission.INTERNET and android.permission.ACCESS_NETWORK_STATE.",
+        "Configure Android build signing securely via environment variables or CI secrets rather than committing keystores to the repository.",
+        "Test the packaged app on an Android emulator or device running API 24–35 to confirm WebView rendering, touch interactions, and offline storage behavior."
+      ],
+      "suggestedFiles": [
+        {
+          "path": "capacitor.config.json",
+          "reason": "Defines the Capacitor app ID, app name, web asset directory, and Android WebView defaults required to wrap the static PWA.",
+          "content": "{\"appId\": \"com.ankiapks.flashcarddrill\", \"appName\": \"Flashcard Drill\", \"webDir\": \".\", \"server\": {\"androidScheme\": \"https\"}}",
+          "safetyStatus": "safe",
+          "safetyNotes": [
+            "Passed path boundary, extension, and secret/command safety checks."
+          ]
+        }
+      ],
+      "limitations": [
+        "This analysis does not run a real Gradle or Capacitor build and cannot confirm compilation success.",
+        "A valid Android release keystore and signing credentials must be provided externally; none are generated here.",
+        "Service Worker behavior inside Capacitor's Android WebView may differ from standard mobile browsers, especially for background sync or push notifications.",
+        "Any external APIs or CDN assets referenced by index.html will require network connectivity and appropriate CORS headers."
+      ],
+      "latencyMs": 14138
+    }
+  ],
   "qaReports": [
     {
       "id": "qa_d9e13517",
